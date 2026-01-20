@@ -1,6 +1,9 @@
 /* -------------------------------- */
 /* ---------- CSS Reset ----------- */
 /* -------------------------------- */
+/*1st part CSS Grid and 2nd part we will use flexbox*/
+
+
 
 * {
   margin: 0;
@@ -13,7 +16,236 @@ ul {
 }
 
 img {
-  width: 100%;
+  display: block;
+  max-width: 100%;
 }
 
 /* Add your styles below */
+
+/* -------------------------------- */
+/* ---------- CSS Reset ----------- */
+/* -------------------------------- */
+
+body {
+  background-color: #121212;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+/*Header*/
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 75px;
+  background-color: #000;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* centers everything horizontally */
+  position: relative;
+  padding: 0 2rem;
+  height: 75px;
+  background-color: #000;
+  font-weight: bold;
+  font-size: 1 rem;
+  color: #1db954;
+}
+
+
+.left {
+  position: absolute;
+  /* keep logo on the left */
+  left: 2rem;
+}
+
+nav {
+  position: absolute;
+  right: 2rem;
+  /* keep nav on the right */
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #1db954;
+}
+
+/*Main*/
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 1rem;
+}
+
+/*Section Headings*/
+section>h1 {
+  font-size: 1.5rem;
+  /* accent green for section headings */
+  margin-bottom: 1rem;
+  color: #1db954;
+}
+
+/*Playlists*/
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  /* horizontal + vertical spacing */
+  margin-bottom: 40px;
+}
+
+.playlist-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #000;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  /* fills column */
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.playlist-card:hover {
+  transform: scale(1.03);
+  background-color: #111;
+}
+
+.playlist-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/*Albums*/
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 180px);
+  /* 4 fixed columns */
+  gap: 20px;
+  margin-top: 20px;
+  /* space from heading */
+  margin-bottom: 40px;
+}
+
+.album-card {
+  display: flex;
+  flex-direction: column;
+  /* stack image + text vertically */
+  /* left-align text */
+  align-items: flex-start;
+  background-color: #000;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 180px;
+}
+
+.album-card:hover {
+  transform: scale(1.05);
+  background-color: #111;
+}
+
+.album-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  /* spacing between image and text */
+}
+
+.album-card p:first-child {
+  font-weight: bold;
+  /* album title */
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.album-card p:last-child {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+/*Footer*/
+footer {
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  color: #fff;
+  background-color: #121212;
+}
+
+.highlight {
+  color: #1db954;
+  /* accent green for Marcy Lab School */
+  font-weight: 600;
+}
+
+/*Responsive*/
+@media (max-width: 768px) {
+  header {
+    padding: 0 1rem;
+  }
+
+  .playlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .playlist-card img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .album-grid {
+    grid-template-columns: repeat(2, 140px);
+    gap: 15px;
+  }
+
+  .album-card img {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.2rem;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+  }
+
+  .playlist-grid,
+  .album-grid {
+    grid-template-columns: 1fr;
+  }
+}
